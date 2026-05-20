@@ -1,0 +1,63 @@
+# =============================================================================
+# Stage 1 — Synthetic Variant SFT with CoT
+# Reference: FINAL_TECHNICAL_DOCUMENTATION_v3.md §5
+# =============================================================================
+
+model:
+  name: "Qwen/Qwen3-8B"
+  fallback: "Qwen/Qwen3-4B"
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  bnb_4bit_compute_dtype: "bfloat16"
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  bias: "none"
+  task_type: "CAUSAL_LM"
+
+training:
+  output_dir: "checkpoints/sft"
+  num_train_epochs: 2
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 1.5e-4
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.05
+  max_seq_length: 512
+  logging_steps: 10
+  save_strategy: "epoch"
+  save_total_limit: 2
+  bf16: true
+  optim: "paged_adamw_8bit"
+  weight_decay: 0.01
+  seed: 42
+  report_to: "wandb"
+
+data:
+  variants_path: "data/processed/sft_variants.jsonl"
+  seeds_train_path: "data/processed/seeds_train.csv"
+  variants_per_seed_min: 3
+  variants_per_seed_max: 5
+  shuffle_seed: 42
+
+prompt:
+  system: |
+    You are a medicinal chemist. Reason step by step about which structural
+    changes will increase QED while keeping Tanimoto similarity between 0.3
+    and 0.7. Then output only the optimized SMILES.
+  user_template: "Seed: {seed_smiles}\nOptimize:"
+
+wandb:
+  project: "mol-grpo-optimizer"
+  run_name: "sft-qwen3-8b"

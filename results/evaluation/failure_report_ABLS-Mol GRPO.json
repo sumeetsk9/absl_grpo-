@@ -1,0 +1,485 @@
+{
+  "n_total": 960,
+  "categories": {
+    "success": {
+      "description": "Valid, in-band [0.3\u20130.7], \u0394QED > 0",
+      "count": 177,
+      "rate": 0.184375,
+      "examples": [
+        {
+          "bucket": "success",
+          "seed": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1",
+          "generated": "CSC1=NC(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)=C1",
+          "sim": 0.6865671641791045,
+          "delta_qed": 0.07253261153661147,
+          "qed_seed": 0.23533668172824454,
+          "qed_gen": 0.307869293264856
+        },
+        {
+          "bucket": "success",
+          "seed": "CCOc1ccccc1NC(=O)CSc1nnc(Cn2c(=O)sc3ccccc32)n1C",
+          "generated": "CCOc1ccccc1NC(N)=O",
+          "sim": 0.375,
+          "delta_qed": 0.33135972370173483,
+          "qed_seed": 0.4098057258126139,
+          "qed_gen": 0.7411654495143487
+        },
+        {
+          "bucket": "success",
+          "seed": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1",
+          "generated": "COCCOC(=O)C1=NC2SCCC(=O)N2CN1c1ccc(OC(=O)c2ccco2)cc1",
+          "sim": 0.5365853658536586,
+          "delta_qed": 0.0046190097853300305,
+          "qed_seed": 0.34450411217239424,
+          "qed_gen": 0.34912312195772427
+        },
+        {
+          "bucket": "success",
+          "seed": "C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)NC(CCC(=O)O)C(=O)O)cc1Cl",
+          "generated": "C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)NCC(=O)OC(C)(C)C)cc1Cl",
+          "sim": 0.6626506024096386,
+          "delta_qed": 0.08530022878921073,
+          "qed_seed": 0.25377059865321633,
+          "qed_gen": 0.33907082744242706
+        },
+        {
+          "bucket": "success",
+          "seed": "COc1cc(C=NNC(=O)c2cccnc2)ccc1OS(=O)(=O)c1ccc(C)cc1",
+          "generated": "COc1cc(C=NNC(=O)c2cccnc2)ccc1OS(=O)c1ccc(C)cc1",
+          "sim": 0.696969696969697,
+          "delta_qed": 0.12349963851758655,
+          "qed_seed": 0.3543359941989418,
+          "qed_gen": 0.47783563271652835
+        }
+      ]
+    },
+    "invalid_smiles": {
+      "description": "Could not parse or sanitize as SMILES",
+      "count": 232,
+      "rate": 0.24166666666666667,
+      "examples": [
+        {
+          "bucket": "invalid_smiles",
+          "seed": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1",
+          "generated": "N/A",
+          "sim": null,
+          "delta_qed": null,
+          "qed_seed": null,
+          "qed_gen": null
+        },
+        {
+          "bucket": "invalid_smiles",
+          "seed": "CCNC(=O)c1ccc(-c2cccc(Oc3ccc(S(=O)(=O)Nc4ccc(F)cn4)cc3C#N)c2)cc1",
+          "generated": "N/A",
+          "sim": null,
+          "delta_qed": null,
+          "qed_seed": null,
+          "qed_gen": null
+        },
+        {
+          "bucket": "invalid_smiles",
+          "seed": "CCOc1ccccc1NC(=O)CSc1nnc(Cn2c(=O)sc3ccccc32)n1C",
+          "generated": "N/A",
+          "sim": null,
+          "delta_qed": null,
+          "qed_seed": null,
+          "qed_gen": null
+        },
+        {
+          "bucket": "invalid_smiles",
+          "seed": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1",
+          "generated": "N/A",
+          "sim": null,
+          "delta_qed": null,
+          "qed_seed": null,
+          "qed_gen": null
+        },
+        {
+          "bucket": "invalid_smiles",
+          "seed": "CC(C)=CCCC(C)=CCc1c(O)c(CC=C(C)C)c(O)c2c(=O)c3cc(O)ccc3oc12",
+          "generated": "N/A",
+          "sim": null,
+          "delta_qed": null,
+          "qed_seed": null,
+          "qed_gen": null
+        }
+      ]
+    },
+    "identity": {
+      "description": "Generated molecule identical to seed",
+      "count": 56,
+      "rate": 0.058333333333333334,
+      "examples": [
+        {
+          "bucket": "identity",
+          "seed": "CCNC(=O)c1ccc(-c2cccc(Oc3ccc(S(=O)(=O)Nc4ccc(F)cn4)cc3C#N)c2)cc1",
+          "generated": "CCNC(=O)c1ccc(-c2cccc(Oc3ccc(S(=O)(=O)Nc4ccc(F)cn4)cc3C#N)c2)cc1",
+          "sim": 1.0,
+          "delta_qed": 0.0,
+          "qed_seed": 0.336027998081719,
+          "qed_gen": 0.336027998081719
+        },
+        {
+          "bucket": "identity",
+          "seed": "CCOc1ccccc1NC(=O)CSc1nnc(Cn2c(=O)sc3ccccc32)n1C",
+          "generated": "CCOc1ccccc1NC(=O)CSc1nnc(Cn2c(=O)sc3ccccc32)n1C",
+          "sim": 1.0,
+          "delta_qed": 0.0,
+          "qed_seed": 0.4098057258126139,
+          "qed_gen": 0.4098057258126139
+        },
+        {
+          "bucket": "identity",
+          "seed": "CC(C)=CCCC(C)=CCc1c(O)c(CC=C(C)C)c(O)c2c(=O)c3cc(O)ccc3oc12",
+          "generated": "CC(C)=CCCC(C)=CCc1c(O)c(CC=C(C)C)c(O)c2c(=O)c3cc(O)ccc3oc12",
+          "sim": 1.0,
+          "delta_qed": 0.0,
+          "qed_seed": 0.2728410420964978,
+          "qed_gen": 0.2728410420964978
+        },
+        {
+          "bucket": "identity",
+          "seed": "O=C(C=Cc1ccc(O)c(O)c1)Nc1ccccc1Nc1ccccc1",
+          "generated": "O=C(C=Cc1ccc(O)c(O)c1)Nc1ccccc1Nc1ccccc1",
+          "sim": 1.0,
+          "delta_qed": -5.551115123125783e-17,
+          "qed_seed": 0.40510888967358205,
+          "qed_gen": 0.405108889673582
+        },
+        {
+          "bucket": "identity",
+          "seed": "COc1cc2c(cc1OC)C(CCCN1CCN(c3ccccc3C)CC1)(c1ccc(F)cc1)OCC2",
+          "generated": "COc1cc2c(cc1OC)C(CCCN1CCN(c3ccccc3C)CC1)(c1ccc(F)cc1)OCC2",
+          "sim": 1.0,
+          "delta_qed": 0.0,
+          "qed_seed": 0.40073636280799974,
+          "qed_gen": 0.40073636280799974
+        }
+      ]
+    },
+    "multi_fragment": {
+      "description": "Output contains multiple fragments",
+      "count": 0,
+      "rate": 0.0,
+      "examples": []
+    },
+    "pains_alert": {
+      "description": "PAINS structural alert matched",
+      "count": 66,
+      "rate": 0.06875,
+      "examples": [
+        {
+          "bucket": "pains_alert",
+          "seed": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1",
+          "generated": "CSc1cccc(N=C(NC#N)NC2C3=CC=S3OC(C)(C)C2O)c1",
+          "sim": 0.6,
+          "delta_qed": -0.04781132425660323,
+          "qed_seed": 0.23533668172824454,
+          "qed_gen": 0.1875253574716413
+        },
+        {
+          "bucket": "pains_alert",
+          "seed": "CC(C)=CCCC(C)=CCc1c(O)c(CC=C(C)C)c(O)c2c(=O)c3cc(O)ccc3oc12",
+          "generated": "CC(C)=CCCC(C)=CCc1c(O)c(O)c(O)c2c(=O)c3cc(O)ccc3oc12",
+          "sim": 0.8679245283018868,
+          "delta_qed": 0.001371917030103642,
+          "qed_seed": 0.2728410420964978,
+          "qed_gen": 0.27421295912660143
+        },
+        {
+          "bucket": "pains_alert",
+          "seed": "C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(C(=O)NC(CCC(=O)O)C(=O)O)cc1Cl",
+          "generated": "C#CCN(Cc1ccc2[nH]c(N)nc(=O)c2c1)c1ccc(OCC(=O)NC(O)CCC(=O)O)cc1Cl",
+          "sim": 0.6823529411764706,
+          "delta_qed": -0.06581888919454024,
+          "qed_seed": 0.25377059865321633,
+          "qed_gen": 0.1879517094586761
+        },
+        {
+          "bucket": "pains_alert",
+          "seed": "O=C(C=Cc1ccc(O)c(O)c1)Nc1ccccc1Nc1ccccc1",
+          "generated": "O=C(Nc1ccccc1Nc1ccccc1)c1ccc(O)c(O)c1",
+          "sim": 0.5777777777777777,
+          "delta_qed": 0.1405853145077569,
+          "qed_seed": 0.40510888967358205,
+          "qed_gen": 0.545694204181339
+        },
+        {
+          "bucket": "pains_alert",
+          "seed": "COC(=O)C1(C)CCC2(C)CCC3(C)C4=CC(=O)c5c(cc(O)c(O)c5C=O)C4(C)CCC3(C)C2C1",
+          "generated": "COC(=O)C1(C)CCC2(C)CCC3(C)C4=CC(=O)c5c(cc(O)c(O)c5C=O)C4(C)CCC3(C)C21",
+          "sim": 0.746268656716418,
+          "delta_qed": 0.02729699887135517,
+          "qed_seed": 0.30262202963925333,
+          "qed_gen": 0.3299190285106085
+        }
+      ]
+    },
+    "extreme_charge": {
+      "description": "|formal charge| > 1",
+      "count": 0,
+      "rate": 0.0,
+      "examples": []
+    },
+    "macrocycle": {
+      "description": "Ring size \u2265 8",
+      "count": 28,
+      "rate": 0.029166666666666667,
+      "examples": [
+        {
+          "bucket": "macrocycle",
+          "seed": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1",
+          "generated": "CSC1=NC(F)=CC=CC(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)=C1",
+          "sim": 0.5897435897435898,
+          "delta_qed": -0.02850329010510594,
+          "qed_seed": 0.23533668172824454,
+          "qed_gen": 0.2068333916231386
+        },
+        {
+          "bucket": "macrocycle",
+          "seed": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1",
+          "generated": "COCCOC(=O)C1=C(C)N=C2NC(=O)C(CS2)C1c1ccc(OC(=O)c2ccco2)cc1",
+          "sim": 0.575,
+          "delta_qed": 0.028549518855915557,
+          "qed_seed": 0.34450411217239424,
+          "qed_gen": 0.3730536310283098
+        },
+        {
+          "bucket": "macrocycle",
+          "seed": "O=C(C=Cc1ccc(O)c(O)c1)Nc1ccccc1Nc1ccccc1",
+          "generated": "O=C1N=Cc2c3nocc(Cl)cccc4cccccc1[nH]n(c3=O)c24",
+          "sim": 0.08974358974358974,
+          "delta_qed": 0.2554587837664345,
+          "qed_seed": 0.40510888967358205,
+          "qed_gen": 0.6605676734400165
+        },
+        {
+          "bucket": "macrocycle",
+          "seed": "FC(F)(F)Cc1nc2cc(Cl)c(Cl)cc2n1Cc1cccc(OC(F)(F)F)c1",
+          "generated": "FC(F)(F)CC1=Nc2cc(Cl)c(Cl)cc2N2CC1=CC=CC(OC(F)(F)F)=CN2",
+          "sim": 0.2564102564102564,
+          "delta_qed": 0.09836503637382116,
+          "qed_seed": 0.43705137474952854,
+          "qed_gen": 0.5354164111233497
+        },
+        {
+          "bucket": "macrocycle",
+          "seed": "C=C1c2cccc3cccc(c23)C1(Cc1cccnc1)Cc1cccnc1",
+          "generated": "C=C1C2=CC=Cc3ccccc3C=CC12Cc1cccnc1",
+          "sim": 0.38181818181818183,
+          "delta_qed": 0.2729619302203799,
+          "qed_seed": 0.494708900292342,
+          "qed_gen": 0.7676708305127219
+        }
+      ]
+    },
+    "over_similar": {
+      "description": "Tanimoto > 0.7 (cosmetic copy)",
+      "count": 239,
+      "rate": 0.24895833333333334,
+      "examples": [
+        {
+          "bucket": "over_similar",
+          "seed": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1",
+          "generated": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)n1",
+          "sim": 0.7058823529411765,
+          "delta_qed": -0.0027897118954466893,
+          "qed_seed": 0.23533668172824454,
+          "qed_gen": 0.23254696983279785
+        },
+        {
+          "bucket": "over_similar",
+          "seed": "CCNC(=O)c1ccc(-c2cccc(Oc3ccc(S(=O)(=O)Nc4ccc(F)cn4)cc3C#N)c2)cc1",
+          "generated": "CCNC(=O)c1ccc(-c2cccc(Oc3ccc(S(=O)(=O)Nc4ccc(F)cn4)cc3C#N)n2)cc1",
+          "sim": 0.7662337662337663,
+          "delta_qed": 0.015444831025551664,
+          "qed_seed": 0.336027998081719,
+          "qed_gen": 0.3514728291072707
+        },
+        {
+          "bucket": "over_similar",
+          "seed": "CCOc1ccccc1NC(=O)CSc1nnc(Cn2c(=O)sc3ccccc32)n1C",
+          "generated": "CCOc1ccccc1NC(=O)CSc1nnc(Cn2c(=O)sc3ccccc32)n1O",
+          "sim": 0.8461538461538461,
+          "delta_qed": -0.10088070413405842,
+          "qed_seed": 0.4098057258126139,
+          "qed_gen": 0.30892502167855546
+        },
+        {
+          "bucket": "over_similar",
+          "seed": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1",
+          "generated": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1F",
+          "sim": 0.7837837837837838,
+          "delta_qed": -0.01324773727862244,
+          "qed_seed": 0.34450411217239424,
+          "qed_gen": 0.3312563748937718
+        },
+        {
+          "bucket": "over_similar",
+          "seed": "CC(C)=CCCC(C)=CCc1c(O)c(CC=C(C)C)c(O)c2c(=O)c3cc(O)ccc3oc12",
+          "generated": "CC(C)=CCCC(C)=CCc1c(O)c(CC=C(C)N)c(O)c2c(=O)c3cc(O)ccc3oc12",
+          "sim": 0.8909090909090909,
+          "delta_qed": -0.0014853923090505372,
+          "qed_seed": 0.2728410420964978,
+          "qed_gen": 0.27135564978744725
+        }
+      ]
+    },
+    "under_similar": {
+      "description": "Tanimoto < 0.3 (generic template / far drift)",
+      "count": 33,
+      "rate": 0.034375,
+      "examples": [
+        {
+          "bucket": "under_similar",
+          "seed": "CC1=NN(c2ccccc2)C(=O)C1=C1SC(c2ccccc2)(c2ccccc2)c2ccccc21",
+          "generated": "Cc1nn(-c2ccccc2)c(=O)n1Sc1ccccc1",
+          "sim": 0.25862068965517243,
+          "delta_qed": 0.4274793879554725,
+          "qed_seed": 0.3142685720815433,
+          "qed_gen": 0.7417479600370158
+        },
+        {
+          "bucket": "under_similar",
+          "seed": "COc1cc2c(cc1OC)C(CCCN1CCN(c3ccccc3C)CC1)(c1ccc(F)cc1)OCC2",
+          "generated": "CCN(NCCn1c2cc(OC)c(OC)nc2c2c(F)cccc21)c1ccccc1C",
+          "sim": 0.22105263157894736,
+          "delta_qed": 0.017093397433193103,
+          "qed_seed": 0.40073636280799974,
+          "qed_gen": 0.41782976024119284
+        },
+        {
+          "bucket": "under_similar",
+          "seed": "CSCCC(N)C(=O)N(O)CC1OC(CCn2cnc3c(N)ncnc32)C(O)C1O",
+          "generated": "CSCCC(N)C(N)=O",
+          "sim": 0.26153846153846155,
+          "delta_qed": 0.3400486058114888,
+          "qed_seed": 0.22713304923265437,
+          "qed_gen": 0.5671816550441432
+        },
+        {
+          "bucket": "under_similar",
+          "seed": "O=C(CSc1ncccc1-c1nc2ccccc2[nH]1)NCc1ccco1",
+          "generated": "O=S(NCCc1ccco1)n1sc2ccccc21",
+          "sim": 0.2236842105263158,
+          "delta_qed": 0.26993248904778955,
+          "qed_seed": 0.5105623984263287,
+          "qed_gen": 0.7804948874741182
+        },
+        {
+          "bucket": "under_similar",
+          "seed": "FC(F)(F)Cc1nc2cc(Cl)c(Cl)cc2n1Cc1cccc(OC(F)(F)F)c1",
+          "generated": "O=C(C=CC(O)(F)F)Nc1nc2cc(Cl)c(Cl)cc2n1C1CCCC(F)C1",
+          "sim": 0.2222222222222222,
+          "delta_qed": 0.2539476303985602,
+          "qed_seed": 0.43705137474952854,
+          "qed_gen": 0.6909990051480888
+        }
+      ]
+    },
+    "in_band_negative_q": {
+      "description": "In-band but \u0394QED < \u22120.05",
+      "count": 69,
+      "rate": 0.071875,
+      "examples": [
+        {
+          "bucket": "in_band_negative_q",
+          "seed": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1",
+          "generated": "CC1(C)Oc2ccc(C#N)cc2C(NC(=Nc2cccc([IH][IH]CS)c2)NC#N)C1O",
+          "sim": 0.6901408450704225,
+          "delta_qed": -0.16172010396786946,
+          "qed_seed": 0.23533668172824454,
+          "qed_gen": 0.07361657776037507
+        },
+        {
+          "bucket": "in_band_negative_q",
+          "seed": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1",
+          "generated": "COCCOC(=O)C1=NC(N)=CN2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1",
+          "sim": 0.5853658536585366,
+          "delta_qed": -0.07669075052320073,
+          "qed_seed": 0.34450411217239424,
+          "qed_gen": 0.2678133616491935
+        },
+        {
+          "bucket": "in_band_negative_q",
+          "seed": "CCCCC(=O)N1CCC(NC(=O)c2nn(-c3ccc(Cl)cc3Cl)c(-c3ccc(Cl)cc3)c2C)CC1",
+          "generated": "CCCCCC(=O)N1CCC(NC(=O)c2cc(-c3ccc(Cl)cc3)c(-c3ccc(Cl)cc3Cl)nn2)CC1",
+          "sim": 0.5584415584415584,
+          "delta_qed": -0.057513640460852444,
+          "qed_seed": 0.35701372267698306,
+          "qed_gen": 0.2995000822161306
+        },
+        {
+          "bucket": "in_band_negative_q",
+          "seed": "CCc1ccc(NC(=O)C[S+]([O-])CC(=O)NCCCc2ccccc2)cc1",
+          "generated": "CCc1ccc(NC(=O)C[S+]OCC(=O)NCCCc2ccccc2)cc1",
+          "sim": 0.6181818181818182,
+          "delta_qed": -0.13256702342575466,
+          "qed_seed": 0.4865362050899572,
+          "qed_gen": 0.35396918166420255
+        },
+        {
+          "bucket": "in_band_negative_q",
+          "seed": "Cn1c2ccccc2c2c3c(c4c5ccccc5[nH]c4c21)C(=O)NC3",
+          "generated": "Cn1c2ccccc2c2c3[nH]c(=O)[nH]c3c3c4ccccc4[nH]c3c21",
+          "sim": 0.6122448979591837,
+          "delta_qed": -0.054417290940362906,
+          "qed_seed": 0.4401445677034069,
+          "qed_gen": 0.38572727676304397
+        }
+      ]
+    },
+    "delta_qed_neutral": {
+      "description": "In-band but \u0394QED \u2264 0",
+      "count": 60,
+      "rate": 0.0625,
+      "examples": [
+        {
+          "bucket": "delta_qed_neutral",
+          "seed": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1",
+          "generated": "CSc1cccc(N=C(NC#N)NC2c3cc(C#N)ccc3OC(C)(C)C2O)c1F",
+          "sim": 0.6956521739130435,
+          "delta_qed": -0.008140279972496278,
+          "qed_seed": 0.23533668172824454,
+          "qed_gen": 0.22719640175574826
+        },
+        {
+          "bucket": "delta_qed_neutral",
+          "seed": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2C1c1ccc(OC(=O)c2ccco2)cc1",
+          "generated": "COCCOC(=O)C1=C(C)N=C2SCCC(=O)N2CN1c1ccc(OC(=O)c2ccco2)cc1",
+          "sim": 0.6493506493506493,
+          "delta_qed": -0.012623375698944506,
+          "qed_seed": 0.34450411217239424,
+          "qed_gen": 0.33188073647344973
+        },
+        {
+          "bucket": "delta_qed_neutral",
+          "seed": "COc1cc(C=NNC(=O)c2cccnc2)ccc1OS(=O)(=O)c1ccc(C)cc1",
+          "generated": "COc1cc(NNCC(=O)c2cccnc2)ccc1OS(=O)(=O)c1ccc(C)cc1",
+          "sim": 0.5857142857142857,
+          "delta_qed": -0.0493695159923534,
+          "qed_seed": 0.3543359941989418,
+          "qed_gen": 0.3049664782065884
+        },
+        {
+          "bucket": "delta_qed_neutral",
+          "seed": "O=C(CSc1ncccc1-c1nc2ccccc2[nH]1)NCc1ccco1",
+          "generated": "O=S(CSc1ncccc1-c1nc2ccccc2[nH]1)NCc1ccco1",
+          "sim": 0.6875,
+          "delta_qed": -0.036017532163444776,
+          "qed_seed": 0.5105623984263287,
+          "qed_gen": 0.4745448662628839
+        },
+        {
+          "bucket": "delta_qed_neutral",
+          "seed": "FC(F)(F)Cc1nc2cc(Cl)c(Cl)cc2n1Cc1cccc(OC(F)(F)F)c1",
+          "generated": "FC(F)(F)Cc1nc2c(Cl)ccc(Cl)c2n1Cc1cccc(OC(F)(F)F)c1",
+          "sim": 0.6727272727272727,
+          "delta_qed": 0.0,
+          "qed_seed": 0.43705137474952854,
+          "qed_gen": 0.43705137474952854
+        }
+      ]
+    }
+  }
+}

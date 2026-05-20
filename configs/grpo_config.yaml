@@ -1,0 +1,221 @@
+# # =============================================================================
+# # Stage 2 — GRPO with Augmented Reward
+# # Reference: FINAL_TECHNICAL_DOCUMENTATION_v3.md §6, §7, §11–§15, §19
+# # =============================================================================
+
+# model:
+#   name: "Qwen/Qwen3-8B"
+#   sft_adapter_path: "checkpoints/sft/final"
+#   load_in_4bit: true
+#   bnb_4bit_quant_type: "nf4"
+#   bnb_4bit_use_double_quant: true
+#   bnb_4bit_compute_dtype: "bfloat16"
+
+# lora:
+#   r: 16
+#   alpha: 32
+#   dropout: 0.05
+#   target_modules:
+#     - "q_proj"
+#     - "k_proj"
+#     - "v_proj"
+#     - "o_proj"
+#     - "gate_proj"
+#     - "up_proj"
+#     - "down_proj"
+
+# # =============================================================================
+# # GRPO core (§7, §19.3)
+# # =============================================================================
+# grpo:
+#   group_size: 8                   # G >= 4 mandatory
+#   num_train_epochs: 2
+#   learning_rate: 5.0e-6
+#   per_device_train_batch_size: 1
+#   gradient_accumulation_steps: 8
+#   max_new_tokens: 200
+#   temperature: 0.80               # default; per-seed adaptive overrides this
+#   top_p: 0.95
+#   beta_kl: 0.02                   # start; tune via monitoring
+#   eps_low: 0.20                   # asymmetric clip lower
+#   eps_high: 0.28                  # asymmetric clip upper (DAPO)
+#   eps_numeric: 1.0e-8
+#   output_dir: "checkpoints/grpo"
+#   save_strategy: "epoch"
+#   save_total_limit: 2
+#   seed: 42
+
+# # =============================================================================
+# # ABLS-Mol dynamic sampling (§11, §19.4)
+# # =============================================================================
+# abls_mol:
+#   enabled: true
+#   r_min: -1.2
+#   u_min: 1.0e-3
+#   u_max: 3.0
+#   epsilon: 1.0e-4
+#   sigma_min_sq: 0.03
+#   sigma_max_sq: 1.25
+#   d_chem_min: 0.10
+#   n_valid_min: 2
+#   n_unique_min: 3
+#   a_max_neg: 1.5
+#   a_max_pos: 2.5
+#   memory_window: 200
+#   temperature_resample_delta: -0.15
+#   temperature_min: 0.55
+#   temperature_max: 1.05
+#   rolling_window_size: 20
+#   # Threshold-based temperature rule (§11.6)
+#   temp_rule:
+#     low_valid: 0.60                  # if valid_rate < 0.50
+#     high_far_drift: 0.65             # if far_drift_rate > 0.40
+#     high_copy: 0.95                  # if copy_rate > 0.40
+#     productive_in_band: 0.80         # if in_band_rate > 0.50
+#     default: 0.75
+
+# # =============================================================================
+# # Reward weights (§8.6, §19.5–§19.6)
+# # =============================================================================
+# reward:
+#   w_base: 0.05
+#   w_delta_q: 2.0
+#   w_band: 0.5
+#   w_sim: 1.0
+#   w_sa: 0.10
+#   w_len: 0.05
+#   w_rt: 0.30
+#   w_pains: 0.25
+#   w_charge: 0.15
+#   w_ring: 0.10
+#   w_edit: 0.10
+#   w_repeat: 1.0
+
+#   # Asymmetric similarity penalty (§11.2)
+#   asym_sim:
+#     alpha_low: 18                   # under-similarity (s < 0.3) — stronger
+#     alpha_high: 10                  # over-similarity  (s > 0.7) — weaker
+
+#   # Symmetric similarity penalty (used by plain GRPO eval condition, §10)
+#   sym_sim:
+#     alpha: 10
+
+#   # RTRL tolerances (§9.2)
+#   rtrl:
+#     mw_tol: 80.0
+#     ring_tol: 1
+#     heavy_atom_tol: 6
+#     hbd_tol: 2
+
+#   # Metadynamics (§13)
+#   metadynamics:
+#     lambda_smiles: 0.25
+#     lambda_scaffold: 0.10
+#     memory_window: 200
+
+#   # Hard gates
+#   hard_gate:
+#     invalid: -1.0
+#     identity: -0.5
+
+# # =============================================================================
+# # RePO reference guidance (§12, §14)
+# # =============================================================================
+# repo:
+#   enabled: true
+#   lambda_ref: 0.3
+
+# # =============================================================================
+# # Reward curriculum (§15)
+# # =============================================================================
+# curriculum:
+#   enabled: true
+#   phase_2_steps: 50                 # validity + similarity
+#   phase_3_steps: 150                # add QED at half weight
+#   # Soft transition thresholds (§15.3)
+#   soft_in_band_threshold: 0.50
+#   soft_delta_q_threshold: 0.05
+#   soft_window: 20
+
+# # =============================================================================
+# # Prompt format
+# # =============================================================================
+# prompt:
+#   system: |
+#     You are a medicinal chemist. Reason step by step about which structural
+#     changes will increase QED while keeping Tanimoto similarity between 0.3
+#     and 0.7. Then output only the optimized SMILES.
+#   user_template: "Seed: {seed_smiles}\nOptimize:"
+
+# # =============================================================================
+# # Data paths
+# # =============================================================================
+# data:
+#   seeds_train_path: "data/processed/seeds_train.csv"
+
+# # =============================================================================
+# # Logging
+# # =============================================================================
+# wandb:
+#   project: "mol-grpo-optimizer"
+#   run_name: "grpo-abls-mol"
+#   log_interval: 1
+
+
+
+# ─────────────────────────────────────────────────────────────────
+# GRPO Configuration — Full augmented training
+# ─────────────────────────────────────────────────────────────────
+
+# Model (load from SFT checkpoint)
+model_name_or_path: "outputs/checkpoints/sft"
+load_in_4bit: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+# Data
+train_seeds_path: "data/splits/train_seeds.json"
+eval_seeds_path:  "data/splits/eval_seeds.json"
+
+# GRPO core
+group_size: 8          # G ≥ 4 (required); 8 balances signal vs compute
+num_epochs: 2
+learning_rate: 0.000005
+kl_coef: 0.02          # β — monitor KL, tune up if KL > 5
+clip_eps_low: 0.20     # ε_low  (standard PPO)
+clip_eps_high: 0.28    # ε_high (DAPO asymmetric — allows more exploration)
+max_grad_norm: 1.0
+
+# Generation
+temperature: 0.8
+top_p: 0.95
+max_new_tokens: 512
+enable_thinking: true  # Qwen3 native CoT mode
+
+# DAPO dynamic sampling
+use_dapo_sampling: true
+min_group_variance: 0.05   # discard groups where all rewards are identical
+
+# RePO reference guidance
+use_repo: true
+lambda_ref: 0.3            # weight for supervised reference guidance loss
+
+# Reward curriculum (step thresholds; also auto-transitions on metrics)
+phase2_steps: 50           # phase 2: validity + similarity only
+phase3_steps: 150          # phase 3: add QED at half-weight
+
+# Reward weights (leave empty to use defaults)
+reward_weights: {}
+
+# Batch
+per_device_batch_size: 1
+gradient_accumulation: 8
+
+# Output & logging
+output_dir: "outputs/checkpoints/grpo_stage2"
+logging_steps: 5
+save_steps: 50
+eval_steps: 50
+wandb_project: "mol-grpo-optimizer"
+wandb_run_name: "grpo-qwen3-8b"

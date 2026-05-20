@@ -1,0 +1,57 @@
+{
+  "os":  "Linux-6.8.0-87-generic-x86_64-with-glibc2.39",
+  "python":  "3.12.11",
+  "startedAt":  "2026-05-18T10:57:27.907823Z",
+  "args":  [
+    "--config",
+    "configs/grpo_config.yaml"
+  ],
+  "program":  "-m src.training.train_grpo",
+  "root":  "/mnt/Data/User-data/numol/mol-grpo-optimizer",
+  "host":  "MDGPD002",
+  "username":  "numol",
+  "executable":  "/mnt/Data/User-data/numol/mol-grpo-optimizer/mol_grpo/bin/python",
+  "cpu_count":  64,
+  "cpu_count_logical":  128,
+  "gpu":  "NVIDIA H100 NVL",
+  "gpu_count":  4,
+  "disk":  {
+    "/":  {
+      "total":  "941222010880",
+      "used":  "101789024256"
+    }
+  },
+  "memory":  {
+    "total":  "1081657233408"
+  },
+  "cpu":  {
+    "count":  64,
+    "countLogical":  128
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA H100 NVL",
+      "memoryTotal":  "100485038080",
+      "architecture":  "Hopper"
+    },
+    {
+      "name":  "NVIDIA H100 NVL",
+      "memoryTotal":  "100485038080",
+      "cudaCores":  16896,
+      "architecture":  "Hopper"
+    },
+    {
+      "name":  "NVIDIA H100 NVL",
+      "memoryTotal":  "100485038080",
+      "cudaCores":  16896,
+      "architecture":  "Hopper"
+    },
+    {
+      "name":  "NVIDIA H100 NVL",
+      "memoryTotal":  "100485038080",
+      "cudaCores":  16896,
+      "architecture":  "Hopper"
+    }
+  ],
+  "cudaVersion":  "12.8"
+}

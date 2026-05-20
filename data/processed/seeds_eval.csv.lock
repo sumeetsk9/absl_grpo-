@@ -1,0 +1,2 @@
+EVAL SPLIT LOCKED. Do not consume during SFT or GRPO training.
+size=60 seed=42 frac=0.2

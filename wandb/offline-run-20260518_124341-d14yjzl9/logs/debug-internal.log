@@ -1,0 +1,15 @@
+{"time":"2026-05-18T12:43:41.19909918+05:30","level":"INFO","msg":"using version","core version":"0.18.5"}
+{"time":"2026-05-18T12:43:41.199140438+05:30","level":"INFO","msg":"created symlink","path":"/mnt/Data/User-data/numol/mol-grpo-optimizer/wandb/offline-run-20260518_124341-d14yjzl9/logs/debug-core.log"}
+{"time":"2026-05-18T12:43:41.317520148+05:30","level":"INFO","msg":"created new stream","id":"d14yjzl9"}
+{"time":"2026-05-18T12:43:41.317610179+05:30","level":"INFO","msg":"stream: started","id":"d14yjzl9"}
+{"time":"2026-05-18T12:43:41.317671317+05:30","level":"INFO","msg":"sender: started","stream_id":"d14yjzl9"}
+{"time":"2026-05-18T12:43:41.317649925+05:30","level":"INFO","msg":"writer: Do: started","stream_id":{"value":"d14yjzl9"}}
+{"time":"2026-05-18T12:43:41.31768099+05:30","level":"INFO","msg":"handler: started","stream_id":{"value":"d14yjzl9"}}
+{"time":"2026-05-18T12:43:41.324241835+05:30","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-05-18T12:46:03.620899718+05:30","level":"INFO","msg":"stream: closing","id":"d14yjzl9"}
+{"time":"2026-05-18T12:46:03.620983303+05:30","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-05-18T12:46:03.622091767+05:30","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-05-18T12:46:03.622516337+05:30","level":"INFO","msg":"handler: closed","stream_id":{"value":"d14yjzl9"}}
+{"time":"2026-05-18T12:46:03.622573863+05:30","level":"INFO","msg":"writer: Close: closed","stream_id":{"value":"d14yjzl9"}}
+{"time":"2026-05-18T12:46:03.622647055+05:30","level":"INFO","msg":"sender: closed","stream_id":"d14yjzl9"}
+{"time":"2026-05-18T12:46:03.622717065+05:30","level":"INFO","msg":"stream: closed","id":"d14yjzl9"}

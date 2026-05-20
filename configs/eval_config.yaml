@@ -1,0 +1,66 @@
+# =============================================================================
+# Stage 3 — Final Evaluation (Four Model Conditions)
+# Reference: FINAL_TECHNICAL_DOCUMENTATION_v3.md §18
+# =============================================================================
+
+evaluation:
+  num_seeds: 60
+  completions_per_seed: 16            # 16 × 60 = 960 total
+  temperature: 0.8
+  top_p: 0.95
+  max_new_tokens: 200
+  seed: 42
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Four model conditions
+#
+# base_model      : path that holds tokenizer + base weights
+# checkpoint_path : checkpoint dir; adapter auto-resolved from policy/ subfolder
+#                   set null if the condition IS the base model
+# simple_prompt   : true = one-line prompt (base model only, avoids essays)
+# ─────────────────────────────────────────────────────────────────────────────
+conditions:
+
+  base:
+    label: "Base"
+    base_model: "/mnt/Data/User-data/numol/mol-grpo-optimizer/model"
+    checkpoint_path: null
+    simple_prompt: true
+
+  sft_only:
+    label: "SFT only"
+    base_model: "/mnt/Data/User-data/numol/mol-grpo-optimizer/model"
+    checkpoint_path: "/mnt/Data/User-data/numol/mol-grpo-optimizer/checkpoints/sft/final"
+    simple_prompt: false
+
+  plain_grpo:
+    label: "Plain GRPO"
+    base_model: "/mnt/Data/User-data/numol/mol-grpo-optimizer/model"
+    checkpoint_path: "/mnt/Data/User-data/numol/mol-grpo-optimizer/checkpoints/grpo_plain/epoch_0"
+    simple_prompt: false
+
+  abls_grpo:
+    label: "ABLS-Mol GRPO"
+    base_model: "/mnt/Data/User-data/numol/mol-grpo-optimizer/model"
+    checkpoint_path: "/mnt/Data/User-data/numol/mol-grpo-optimizer/checkpoints/grpo/epoch_0"             # fill in when abls_grpo training completes
+    simple_prompt: false
+
+data:
+  eval_seeds:  "/mnt/Data/User-data/numol/mol-grpo-optimizer/data/processed/seeds_eval.csv"
+  train_seeds: "/mnt/Data/User-data/numol/mol-grpo-optimizer/data/processed/seeds_train.csv"
+
+output:
+  results_dir:  "results/evaluation"
+  plots_dir:    "outputs/plots"
+  summary_path: "results/evaluation/summary.csv"
+
+prompt:
+  system: |
+    You are a medicinal chemist. Reason step by step about which structural
+    changes will increase QED while keeping Tanimoto similarity between 0.3
+    and 0.7. Then output only the optimized SMILES.
+  user_template: "Seed: {seed_smiles}\nOptimize:"
+
+wandb:
+  project: "mol-grpo-optimizer"
+  run_name: "eval-final"

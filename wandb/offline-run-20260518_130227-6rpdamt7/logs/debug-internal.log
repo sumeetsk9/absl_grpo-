@@ -1,0 +1,16 @@
+{"time":"2026-05-18T13:02:27.363106679+05:30","level":"INFO","msg":"using version","core version":"0.18.5"}
+{"time":"2026-05-18T13:02:27.363164176+05:30","level":"INFO","msg":"created symlink","path":"/mnt/Data/User-data/numol/mol-grpo-optimizer/wandb/offline-run-20260518_130227-6rpdamt7/logs/debug-core.log"}
+{"time":"2026-05-18T13:02:27.480748331+05:30","level":"INFO","msg":"created new stream","id":"6rpdamt7"}
+{"time":"2026-05-18T13:02:27.480791385+05:30","level":"INFO","msg":"stream: started","id":"6rpdamt7"}
+{"time":"2026-05-18T13:02:27.480837905+05:30","level":"INFO","msg":"sender: started","stream_id":"6rpdamt7"}
+{"time":"2026-05-18T13:02:27.480855498+05:30","level":"INFO","msg":"handler: started","stream_id":{"value":"6rpdamt7"}}
+{"time":"2026-05-18T13:02:27.480830087+05:30","level":"INFO","msg":"writer: Do: started","stream_id":{"value":"6rpdamt7"}}
+{"time":"2026-05-18T13:02:27.488050034+05:30","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-05-18T16:27:13.052945694+05:30","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-05-18T16:27:13.054286048+05:30","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-05-18T16:27:13.055316435+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-05-18T16:27:14.062006019+05:30","level":"INFO","msg":"stream: closing","id":"6rpdamt7"}
+{"time":"2026-05-18T16:27:14.062041236+05:30","level":"INFO","msg":"handler: closed","stream_id":{"value":"6rpdamt7"}}
+{"time":"2026-05-18T16:27:14.062074176+05:30","level":"INFO","msg":"writer: Close: closed","stream_id":{"value":"6rpdamt7"}}
+{"time":"2026-05-18T16:27:14.062090648+05:30","level":"INFO","msg":"sender: closed","stream_id":"6rpdamt7"}
+{"time":"2026-05-18T16:27:14.062296278+05:30","level":"INFO","msg":"stream: closed","id":"6rpdamt7"}

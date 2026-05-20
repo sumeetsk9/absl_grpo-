@@ -1,0 +1,33 @@
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Current SDK version is 0.18.5
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Configure stats pid to 2930875
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Loading settings from /mnt/Data/User-data/numol/.config/wandb/settings
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Loading settings from /mnt/Data/User-data/numol/mol-grpo-optimizer/wandb/settings
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Loading settings from environment variables: {}
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Applying setup settings: {'mode': None, '_disable_service': None}
+2026-05-18 13:02:27,355 WARNING MainThread:2930875 [wandb_setup.py:_flush():79] Could not find program at -m src.training.train_grpo
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Inferring run settings from compute environment: {'program_relpath': None, 'program': '-m src.training.train_grpo'}
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Applying login settings: {}
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_setup.py:_flush():79] Applying login settings: {'mode': 'offline'}
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_init.py:_log_setup():534] Logging user logs to /mnt/Data/User-data/numol/mol-grpo-optimizer/wandb/offline-run-20260518_130227-6rpdamt7/logs/debug.log
+2026-05-18 13:02:27,355 INFO    MainThread:2930875 [wandb_init.py:_log_setup():535] Logging internal logs to /mnt/Data/User-data/numol/mol-grpo-optimizer/wandb/offline-run-20260518_130227-6rpdamt7/logs/debug-internal.log
+2026-05-18 13:02:27,356 INFO    MainThread:2930875 [wandb_init.py:init():621] calling init triggers
+2026-05-18 13:02:27,356 INFO    MainThread:2930875 [wandb_init.py:init():628] wandb.init called with sweep_config: {}
+config: {'model': {'name': 'Qwen/Qwen3-8B', 'sft_adapter_path': 'checkpoints/sft/final', 'load_in_4bit': True, 'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_use_double_quant': True, 'bnb_4bit_compute_dtype': 'bfloat16'}, 'lora': {'r': 16, 'alpha': 32, 'dropout': 0.05, 'target_modules': ['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']}, 'grpo': {'group_size': 8, 'num_train_epochs': 2, 'learning_rate': 5e-06, 'per_device_train_batch_size': 1, 'gradient_accumulation_steps': 8, 'max_new_tokens': 200, 'temperature': 0.8, 'top_p': 0.95, 'beta_kl': 0.02, 'eps_low': 0.2, 'eps_high': 0.28, 'eps_numeric': 1e-08, 'output_dir': 'checkpoints/grpo', 'save_strategy': 'epoch', 'save_total_limit': 2, 'seed': 42}, 'abls_mol': {'enabled': True, 'r_min': -1.2, 'u_min': 0.001, 'u_max': 3.0, 'epsilon': 0.0001, 'sigma_min_sq': 0.03, 'sigma_max_sq': 1.25, 'd_chem_min': 0.1, 'n_valid_min': 2, 'n_unique_min': 3, 'a_max_neg': 1.5, 'a_max_pos': 2.5, 'memory_window': 200, 'temperature_resample_delta': -0.15, 'temperature_min': 0.55, 'temperature_max': 1.05, 'rolling_window_size': 20, 'temp_rule': {'low_valid': 0.6, 'high_far_drift': 0.65, 'high_copy': 0.95, 'productive_in_band': 0.8, 'default': 0.75}}, 'reward': {'w_base': 0.05, 'w_delta_q': 2.0, 'w_band': 0.5, 'w_sim': 1.0, 'w_sa': 0.1, 'w_len': 0.05, 'w_rt': 0.3, 'w_pains': 0.25, 'w_charge': 0.15, 'w_ring': 0.1, 'w_edit': 0.1, 'w_repeat': 1.0, 'asym_sim': {'alpha_low': 18, 'alpha_high': 10}, 'sym_sim': {'alpha': 10}, 'rtrl': {'mw_tol': 80.0, 'ring_tol': 1, 'heavy_atom_tol': 6, 'hbd_tol': 2}, 'metadynamics': {'lambda_smiles': 0.25, 'lambda_scaffold': 0.1, 'memory_window': 200}, 'hard_gate': {'invalid': -1.0, 'identity': -0.5}}, 'repo': {'enabled': True, 'lambda_ref': 0.3}, 'curriculum': {'enabled': True, 'phase_2_steps': 50, 'phase_3_steps': 150, 'soft_in_band_threshold': 0.5, 'soft_delta_q_threshold': 0.05, 'soft_window': 20}, 'prompt': {'system': 'You are a medicinal chemist. Reason step by step about which structural\nchanges will increase QED while keeping Tanimoto similarity between 0.3\nand 0.7. Then output only the optimized SMILES.\n', 'user_template': 'Seed: {seed_smiles}\nOptimize:'}, 'data': {'seeds_train_path': 'data/processed/seeds_train.csv'}, 'wandb': {'project': 'mol-grpo-optimizer', 'run_name': 'grpo-abls-mol', 'log_interval': 1}}
+2026-05-18 13:02:27,356 INFO    MainThread:2930875 [wandb_init.py:init():671] starting backend
+2026-05-18 13:02:27,356 INFO    MainThread:2930875 [wandb_init.py:init():675] sending inform_init request
+2026-05-18 13:02:27,356 INFO    MainThread:2930875 [backend.py:_multiprocessing_setup():104] multiprocessing start_methods=fork,spawn,forkserver, using: spawn
+2026-05-18 13:02:27,357 INFO    MainThread:2930875 [wandb_init.py:init():688] backend started and connected
+2026-05-18 13:02:27,358 INFO    MainThread:2930875 [wandb_init.py:init():783] updated telemetry
+2026-05-18 13:02:27,359 INFO    MainThread:2930875 [wandb_init.py:init():816] communicating run to backend with 90.0 second timeout
+2026-05-18 13:02:27,485 INFO    MainThread:2930875 [wandb_init.py:init():867] starting run threads in backend
+2026-05-18 13:02:27,564 INFO    MainThread:2930875 [wandb_run.py:_console_start():2463] atexit reg
+2026-05-18 13:02:27,564 INFO    MainThread:2930875 [wandb_run.py:_redirect():2311] redirect: wrap_raw
+2026-05-18 13:02:27,564 INFO    MainThread:2930875 [wandb_run.py:_redirect():2376] Wrapping output streams.
+2026-05-18 13:02:27,564 INFO    MainThread:2930875 [wandb_run.py:_redirect():2401] Redirects installed.
+2026-05-18 13:02:27,565 INFO    MainThread:2930875 [wandb_init.py:init():911] run started, returning control to user process
+2026-05-18 16:27:13,052 INFO    MainThread:2930875 [wandb_run.py:_finish():2158] finishing run mol-grpo-optimizer/6rpdamt7
+2026-05-18 16:27:13,052 INFO    MainThread:2930875 [wandb_run.py:_atexit_cleanup():2426] got exitcode: 0
+2026-05-18 16:27:13,052 INFO    MainThread:2930875 [wandb_run.py:_restore():2408] restore
+2026-05-18 16:27:13,052 INFO    MainThread:2930875 [wandb_run.py:_restore():2414] restore done
+2026-05-18 16:27:14,060 INFO    MainThread:2930875 [wandb_run.py:_footer_history_summary_info():3975] rendering history
+2026-05-18 16:27:14,061 INFO    MainThread:2930875 [wandb_run.py:_footer_history_summary_info():4007] rendering summary
